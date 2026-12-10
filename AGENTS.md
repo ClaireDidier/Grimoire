@@ -8,6 +8,8 @@ Le Grimoire est un guide compagnon non officiel : encyclopédie du jeu (personna
 
 - Monorepo avec une application Web React construite avec Vite dans `frontend/`.
 - API REST Node.js/Express dans `backend/`.
+- La base de données du backend est SQLite ; son schéma est défini dans `backend/schema.sql`.
+- Les données de référence à importer sont maintenues dans `donnees_bdd.md`. Pour remplir la base, utiliser `python backend\import_data.py`.
 - Respecter les dépendances et conventions propres à chaque partie du monorepo.
 
 ## Contraintes légales et métier
@@ -22,3 +24,4 @@ Le Grimoire est un guide compagnon non officiel : encyclopédie du jeu (personna
 - Séparer clairement l’affichage (composants et pages), les données et la logique métier.
 - Garder le code simple, lisible, accessible et adapté d’abord aux écrans mobiles.
 - Ne pas ajouter de ressources visuelles officielles ni de suivi de jeu automatisé.
+- Garder les imports de données répétables et respecter les clés étrangères définies dans le schéma SQLite.
