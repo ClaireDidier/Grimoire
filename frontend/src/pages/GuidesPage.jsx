@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { Check, Copy, Lightbulb, Sprout, Ticket } from "lucide-react";
-import { tips } from "../data/mockData.js";
 import { PageHeader } from "../components/PageHeader.jsx";
 
 const icons = [Lightbulb, Sprout, Ticket];
+const tips = [
+  { title: "Prépare tes ressources", text: "Rassemble les ingrédients utiles avant de lancer une recette." },
+  { title: "Routine quotidienne", text: "Consulte les rencontres disponibles et ton suivi amical chaque jour." },
+  { title: "Mode démonstration", text: "Cette aide présente uniquement des éléments locaux de démonstration." },
+];
 
 export default function GuidesPage() {
   const [copyState, setCopyState] = useState("");

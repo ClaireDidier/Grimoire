@@ -1,11 +1,6 @@
-import { useState } from "react";
 import { X, Minus, Plus, Home, MapPin, Sparkles, BriefcaseBusiness } from "lucide-react";
-import { extensions, quests } from "../data/mockData.js";
 
-export default function CharacterDetailModal({ character, level, onLevelChange, onClose, daily, onDailyChange }) {
-  const [spoilersOpen, setSpoilersOpen] = useState({});
-  const characterQuests = quests.filter((quest) => quest.characterId === character.id);
-  const extensionName = extensions.find((extension) => extension.id === character.extension)?.name;
+export default function CharacterDetailModal({ character, level, onLevelChange, onClose, daily, onDailyChange, onOwnedChange }) {
 
   return (
     <div className="modal-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
@@ -25,11 +20,16 @@ export default function CharacterDetailModal({ character, level, onLevelChange, 
         </div>
 
         <div className="detail-facts">
-          <p><Sparkles size={16} /><span><b>Extension</b>{extensionName}</span></p>
+          <p><Sparkles size={16} /><span><b>Extension</b>{character.extensionName}</span></p>
           <p><MapPin size={16} /><span><b>Localisation</b>{character.location}</span></p>
           <p><Home size={16} /><span><b>Maison</b>{character.home}</span></p>
           <p><BriefcaseBusiness size={16} /><span><b>Rôle</b>{character.role}</span></p>
         </div>
+
+        <label className="check-row">
+          <input type="checkbox" checked={Boolean(character.owned)} onChange={(event) => onOwnedChange(event.target.checked)} />
+          Personnage possédé
+        </label>
 
         <section className="daily-tracker">
           <h3>Suivi quotidien</h3>
@@ -48,19 +48,6 @@ export default function CharacterDetailModal({ character, level, onLevelChange, 
           </div>
         </section>
 
-        <section className="quest-list">
-          <h3>Quêtes</h3>
-          {characterQuests.length ? characterQuests.map((quest) => (
-            <article className="quest-item" key={quest.id}>
-              <h4>{quest.title}</h4>
-              <p>{quest.detail}</p>
-              <button className="spoiler-toggle" onClick={() => setSpoilersOpen((current) => ({ ...current, [quest.id]: !current[quest.id] }))}>
-                {spoilersOpen[quest.id] ? "Masquer la solution" : "Afficher la solution"}
-              </button>
-              {spoilersOpen[quest.id] && <p className="spoiler-content">{quest.solution}</p>}
-            </article>
-          )) : <p className="muted">Aucune quête de démonstration renseignée.</p>}
-        </section>
       </section>
     </div>
   );

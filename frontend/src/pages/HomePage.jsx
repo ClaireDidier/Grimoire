@@ -1,23 +1,40 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Check, ChevronRight, Clock3, Settings, Sparkles } from "lucide-react";
-import { animals, characters, dailyMissions, extensions } from "../data/mockData.js";
+import { api } from "../api.js";
 
-export default function HomePage({ preferences, setPreferences, missionProgress, setMissionProgress, characterLevels, ownedAnimalIds }) {
+export default function HomePage({ preferences, setPreferences }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [characters, setCharacters] = useState([]);
+  const [animals, setAnimals] = useState([]);
+  const [extensions, setExtensions] = useState([]);
+  const [progress, setProgress] = useState(0);
+  const [checklist, setChecklist] = useState([]);
   const navigate = useNavigate();
-  const availableCharacters = characters.filter((character) => preferences.extensions.includes(character.extension));
-  const progress = availableCharacters.length
-    ? Math.round(availableCharacters.reduce((total, character) => total + (characterLevels[character.id] ?? character.level), 0) / (availableCharacters.length * 10) * 100)
-    : 0;
+  useEffect(() => {
+    Promise.all([
+      api.getCharacters(),
+      api.getAnimals(),
+      api.getExtensions(),
+      api.getProgress(),
+      api.getChecklist(),
+    ]).then(([charactersData, animalsData, extensionsData, progressData, checklistData]) => {
+      setCharacters(charactersData);
+      setAnimals(animalsData);
+      setExtensions(extensionsData);
+      setProgress(progressData.percentage);
+      setChecklist(checklistData);
+    }).catch(() => {});
+  }, []);
+  const availableCharacters = characters.filter((character) => preferences.extensions.includes(String(character.extension)));
   const leastAdvanced = useMemo(
-    () => [...availableCharacters].sort((a, b) => (characterLevels[a.id] ?? a.level) - (characterLevels[b.id] ?? b.level)).slice(0, 3),
-    [availableCharacters, characterLevels],
+    () => [...availableCharacters].sort((a, b) => a.level - b.level).slice(0, 3),
+    [availableCharacters],
   );
   const availableAnimals = animals.filter((animal) =>
-    animal.availableToday && !ownedAnimalIds.includes(animal.id) && preferences.extensions.includes(animal.extension),
+    animal.availableToday && !animal.owned && preferences.extensions.includes(String(animal.extension)),
   );
-  const completedMissions = Object.values(missionProgress).filter(Boolean).length;
+  const completedMissions = checklist.filter((item) => item.done).length;
 
   return (
     <div className="page home-page">
@@ -42,17 +59,21 @@ export default function HomePage({ preferences, setPreferences, missionProgress,
       <section className="home-section">
         <div className="section-heading">
           <div><p className="eyebrow">À TON RYTHME</p><h2>Pour aujourd’hui</h2></div>
-          <span className="count-pill">{completedMissions}/{dailyMissions.length} terminées</span>
+          <span className="count-pill">{completedMissions}/{checklist.length} terminées</span>
         </div>
         <div className="mission-card">
-          {dailyMissions.map((mission) => (
-            <label className={`mission-row${missionProgress[mission.id] ? " checked" : ""}`} key={mission.id}>
-              <input type="checkbox" checked={Boolean(missionProgress[mission.id])} onChange={(event) => setMissionProgress({ ...missionProgress, [mission.id]: event.target.checked })} />
+          {checklist.map((item) => (
+            <label className={`mission-row${item.done ? " checked" : ""}`} key={item.id}>
+              <input type="checkbox" checked={item.done} onChange={async (event) => {
+                await api.updateChecklistItem(item.id, event.target.checked);
+                setChecklist((current) => current.map((entry) => entry.id === item.id ? { ...entry, done: event.target.checked } : entry));
+              }} />
               <span className="custom-check"><Check size={14} /></span>
-              <span>{mission.label}</span>
+              <span>{item.title}</span>
               <ChevronRight className="row-chevron" size={17} />
             </label>
           ))}
+          {!checklist.length && <p className="empty-state">Aucun objectif dans ta checklist.</p>}
         </div>
       </section>
 
@@ -64,9 +85,9 @@ export default function HomePage({ preferences, setPreferences, missionProgress,
         <div className="shortcut-grid">
           {leastAdvanced.map((character) => (
             <button className="shortcut-card" key={character.id} onClick={() => navigate("/personnages", { state: { characterId: character.id } })}>
-              <span className="shortcut-avatar">{character.emoji}</span>
-              <span className="shortcut-info"><strong>{character.name}</strong><small>Niveau {characterLevels[character.id] ?? character.level}/10</small></span>
-              <span className="mini-progress"><span style={{ width: `${(characterLevels[character.id] ?? character.level) * 10}%` }} /></span>
+              <span className="shortcut-avatar">✦</span>
+              <span className="shortcut-info"><strong>{character.name}</strong><small>Niveau {character.level}/10</small></span>
+              <span className="mini-progress"><span style={{ width: `${character.level * 10}%` }} /></span>
               <ChevronRight size={16} className="row-chevron" />
             </button>
           ))}
@@ -82,7 +103,7 @@ export default function HomePage({ preferences, setPreferences, missionProgress,
         <div className="animal-today-grid">
           {availableAnimals.slice(0, 3).map((animal) => (
             <button className="today-animal" key={animal.id} onClick={() => navigate("/animaux")}>
-              <span className="today-animal-emoji">{animal.emoji}</span><strong>{animal.name}</strong><small><Clock3 size={13} /> Aujourd’hui</small>
+              <span className="today-animal-emoji">✦</span><strong>{animal.name}</strong><small><Clock3 size={13} /> Aujourd’hui</small>
             </button>
           ))}
           {!availableAnimals.length && <p className="empty-state">Aucun animal disponible aujourd’hui selon tes extensions.</p>}
@@ -102,10 +123,10 @@ export default function HomePage({ preferences, setPreferences, missionProgress,
             <fieldset className="extension-options"><legend>Extensions possédées</legend>
               {extensions.map((extension) => (
                 <label className="check-row" key={extension.id}>
-                  <input type="checkbox" checked={preferences.extensions.includes(extension.id)} onChange={(event) => {
+                  <input type="checkbox" checked={preferences.extensions.includes(String(extension.id))} onChange={(event) => {
                     const selected = event.target.checked
-                      ? [...preferences.extensions, extension.id]
-                      : preferences.extensions.filter((id) => id !== extension.id);
+                      ? [...preferences.extensions, String(extension.id)]
+                      : preferences.extensions.filter((id) => id !== String(extension.id));
                     setPreferences({ ...preferences, extensions: selected });
                   }} />
                   {extension.name}

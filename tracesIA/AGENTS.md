@@ -22,3 +22,5 @@ Le Grimoire est un guide compagnon non officiel : encyclopédie du jeu (personna
 - Séparer clairement l’affichage (composants et pages), les données et la logique métier.
 - Garder le code simple, lisible, accessible et adapté d’abord aux écrans mobiles.
 - Ne pas ajouter de ressources visuelles officielles ni de suivi de jeu automatisé.
+- Les routes API sont décrites dans Routes.md et constituent la seule interface backend autorisée pour le frontend.
+- Lorsqu’une session produit une modification importante, conserver une transcription résumée dans ce dossier.

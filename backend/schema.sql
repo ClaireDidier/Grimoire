@@ -96,6 +96,9 @@ CREATE TABLE IF NOT EXISTS Debloque_perso (
     cadeau_1 TEXT,
     cadeau_2 TEXT,
     cadeau_3 TEXT,
+    cadeau_1_valide INTEGER NOT NULL DEFAULT 0 CHECK (cadeau_1_valide IN (0, 1)),
+    cadeau_2_valide INTEGER NOT NULL DEFAULT 0 CHECK (cadeau_2_valide IN (0, 1)),
+    cadeau_3_valide INTEGER NOT NULL DEFAULT 0 CHECK (cadeau_3_valide IN (0, 1)),
     discussion_quotidienne TEXT,
     PRIMARY KEY (id_utilisateur, id_perso),
     FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur (id_utilisateur)
@@ -110,6 +113,7 @@ CREATE TABLE IF NOT EXISTS Debloque_animal (
     possede INTEGER NOT NULL DEFAULT 0 CHECK (possede IN (0, 1)),
     niveau_amitie INTEGER CHECK (niveau_amitie BETWEEN 0 AND 10),
     nb_fois_nourri INTEGER NOT NULL DEFAULT 0 CHECK (nb_fois_nourri >= 0),
+    nourri_aujourdhui INTEGER NOT NULL DEFAULT 0 CHECK (nourri_aujourdhui IN (0, 1)),
     PRIMARY KEY (id_utilisateur, id_animal),
     FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur (id_utilisateur)
         ON UPDATE CASCADE ON DELETE CASCADE,
