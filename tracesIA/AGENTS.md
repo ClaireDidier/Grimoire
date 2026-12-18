@@ -24,3 +24,10 @@ Le Grimoire est un guide compagnon non officiel : encyclopédie du jeu (personna
 - Ne pas ajouter de ressources visuelles officielles ni de suivi de jeu automatisé.
 - Les routes API sont décrites dans Routes.md et constituent la seule interface backend autorisée pour le frontend.
 - Lorsqu’une session produit une modification importante, conserver une transcription résumée dans ce dossier.
+- Pour les objectifs, distinguer les objectifs personnalisés des modèles prédéfinis et conserver les données en base via les tables `Objectif` et `Objectif_modele`.
+- La validation des objectifs prédéfinis reste manuelle dans la première version.
+- Pour les fiches de collection, conserver une petite case de possession commune aux animaux, personnages et ressources.
+- Les niveaux d’amitié sont limités à 5 pour les animaux et 10 pour les personnages.
+- Un personnage possédé est désactivé dans sa case de possession dès qu’il possède un niveau supérieur à 0.
+- Les badges de disponibilité animaux doivent combiner le jour courant et la plage horaire actuelle.
+- Ne conserver aucune flèche décorative sur les lignes de checklist ou les cartes personnages.

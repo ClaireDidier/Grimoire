@@ -109,6 +109,9 @@ catalogRouter.put("/animals/:id", (request, response) => {
   if (nb_fois_nourri !== undefined && (!Number.isInteger(nb_fois_nourri) || nb_fois_nourri < 0)) return response.sendStatus(400);
   if (niveau_amitie !== undefined && (!Number.isInteger(niveau_amitie) || niveau_amitie < 0 || niveau_amitie > 5)) return response.sendStatus(400);
   if (!db.prepare("SELECT 1 FROM Animal WHERE id_animal = ?").get(id)) return response.sendStatus(404);
+  const effectivePossede = niveau_amitie !== undefined
+    ? (niveau_amitie > 0 ? 1 : (possede === undefined ? 0 : Number(Boolean(possede))))
+    : (possede === undefined ? null : Number(Boolean(possede)));
 
   const existing = db.prepare(
     "SELECT * FROM Debloque_animal WHERE id_utilisateur = ? AND id_animal = ?",
@@ -119,7 +122,7 @@ catalogRouter.put("/animals/:id", (request, response) => {
         (id_utilisateur, id_animal, possede, niveau_amitie, nb_fois_nourri, nourri_aujourdhui)
       VALUES (?, ?, ?, ?, ?, ?)
     `).run(DEFAULT_USER_ID, id,
-      possede === undefined ? 0 : Number(Boolean(possede)),
+      effectivePossede ?? 0,
       niveau_amitie === undefined ? 0 : niveau_amitie,
       nb_fois_nourri === undefined ? 0 : nb_fois_nourri,
       nourri_aujourdhui === undefined ? 0 : Number(Boolean(nourri_aujourdhui)));
@@ -132,7 +135,7 @@ catalogRouter.put("/animals/:id", (request, response) => {
         nourri_aujourdhui = COALESCE(?, nourri_aujourdhui)
       WHERE id_utilisateur = ? AND id_animal = ?
     `).run(
-      possede === undefined ? null : Number(Boolean(possede)),
+      effectivePossede,
       niveau_amitie === undefined ? null : niveau_amitie,
       nb_fois_nourri === undefined ? null : nb_fois_nourri,
       nourri_aujourdhui === undefined ? null : Number(Boolean(nourri_aujourdhui)),

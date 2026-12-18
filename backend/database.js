@@ -4,7 +4,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const backendDir = dirname(fileURLToPath(import.meta.url));
-const databasePath = join(backendDir, "data", "grimoire.db");
+const databasePath = process.env.DB_PATH
+  ? process.env.DB_PATH
+  : join(backendDir, "data", "grimoire.db");
 
 export const db = new DatabaseSync(databasePath);
 db.exec("PRAGMA foreign_keys = ON");
