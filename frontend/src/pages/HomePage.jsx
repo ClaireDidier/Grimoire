@@ -94,19 +94,17 @@ export default function HomePage({ preferences, setPreferences }) {
         <div className="welcome-copy">
           <p className="eyebrow">TON COMPAGNON DU JOUR</p>
           <h1>Hello {preferences.name || "Ami·e"} <span className="wave">✦</span></h1>
-          <p>Un petit pas dans ton aventure, chaque jour.</p>
         </div>
         <div className="progress-card">
           <div className="progress-heading"><span>Progression globale</span><strong>{progress}%</strong></div>
           <div className="progress-track"><span style={{ width: `${progress}%` }} /></div>
-          <span className="progress-caption">Calculée selon les extensions activées</span>
         </div>
         <span className="welcome-decoration">✺</span>
       </section>
 
       <section className="home-section">
         <div className="section-heading">
-          <div><p className="eyebrow">À TON RYTHME</p><h2>Pour aujourd’hui</h2></div>
+          <div><p className="eyebrow">MES OBJECTIFS</p><h2>Pour aujourd’hui</h2></div>
           <div className="mission-heading-actions">
             <span className="count-pill">{completedMissions}/{checklist.length} terminées</span>
             <button className="icon-button add-objective-button" onClick={() => setObjectiveOpen(true)} aria-label="Ajouter un objectif"><Plus size={18} /></button>
@@ -138,7 +136,7 @@ export default function HomePage({ preferences, setPreferences }) {
 
       <section className="home-section">
         <div className="section-heading">
-          <div><p className="eyebrow">UN PEU D’ATTENTION</p><h2>À rencontrer bientôt</h2></div>
+          <div><p className="eyebrow">COUP D’OEIL RAPIDE</p><h2>À rencontrer bientôt</h2></div>
           <button className="text-button" onClick={() => navigate("/personnages")}>Tout voir <ArrowRight size={15} /></button>
         </div>
         <div className="shortcut-grid">
@@ -155,7 +153,7 @@ export default function HomePage({ preferences, setPreferences }) {
 
       <section className="home-section">
         <div className="section-heading">
-          <div><p className="eyebrow">RENCONTRES DU JOUR</p><h2>Animaux à découvrir</h2></div>
+          <div><h2>Animaux à découvrir</h2></div>
           <button className="text-button" onClick={() => navigate("/animaux")}>Tout voir <ArrowRight size={15} /></button>
         </div>
         <div className="animal-today-grid">

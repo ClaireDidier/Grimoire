@@ -32,7 +32,7 @@ export default function ResourcesPage() {
 
   return (
     <div className="page">
-      <PageHeader eyebrow="CARNET DE COLLECTE" title="Ressources" description="Réserve tes récoltes et suis les objets obtenus." search={{ value: search, placeholder: "Rechercher une ressource…" }} onSearch={setSearch} />
+      <PageHeader eyebrow="CARNET DE COLLECTE" title="Ressources" search={{ value: search, placeholder: "Rechercher une ressource…" }} onSearch={setSearch} />
       <div className="category-tabs" role="tablist" aria-label="Catégories de ressources">
         {categories.map((item) => <button key={item} role="tab" aria-selected={category === item} className={category === item ? "selected" : ""} onClick={() => setCategory(item)}>{item}</button>)}
       </div>

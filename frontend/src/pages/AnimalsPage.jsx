@@ -75,7 +75,7 @@ export default function AnimalsPage({ preferences, initialAnimalId }) {
 
   return (
     <div className="page">
-      <PageHeader eyebrow="RENCONTRES DU VILLAGE" title="Animaux" description="Découvre les créatures et suis tes rencontres." search={{ value: search, placeholder: "Rechercher un animal…" }} onSearch={setSearch} />
+      <PageHeader eyebrow="RENCONTRES DU VILLAGE" title="Animaux" search={{ value: search, placeholder: "Rechercher un animal…" }} onSearch={setSearch} />
       <div className="filters-row">
         <label className="filter-check"><input type="checkbox" checked={unownedOnly} onChange={(event) => setUnownedOnly(event.target.checked)} /> Non possédés</label>
         <select aria-label="Filtrer par biome" value={biome} onChange={(event) => setBiome(event.target.value)}><option>Tous les biomes</option>{biomes.filter((item) => preferences.extensions.includes(String(item.extensionId))).map((item) => <option key={item.id}>{item.name}</option>)}</select>

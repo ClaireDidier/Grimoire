@@ -87,7 +87,7 @@ export default function CharactersPage({ preferences, initialCharacterId }) {
 
   return (
     <div className="page">
-      <PageHeader eyebrow="TON PETIT VILLAGE" title="Personnages" description="Suis tes amitiés et retrouve les quêtes de chacun." search={{ value: search, placeholder: "Rechercher un personnage…" }} onSearch={setSearch} />
+      <PageHeader eyebrow="TON PETIT VILLAGE" title="Personnages" search={{ value: search, placeholder: "Rechercher un personnage…" }} onSearch={setSearch} />
       <div className="filters-row">
         <select aria-label="Filtrer par rôle" value={role} onChange={(event) => setRole(event.target.value)}><option>Tous les rôles</option>{roles.map((item) => <option key={item}>{item}</option>)}</select>
         <select aria-label="Filtrer par extension" value={extension} onChange={(event) => setExtension(event.target.value)}><option>Toutes les extensions</option>{extensions.filter((item) => preferences.extensions.includes(String(item.id))).map((item) => <option key={item.id} value={String(item.id)}>{item.name}</option>)}</select>
