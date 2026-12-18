@@ -127,25 +127,93 @@ progressRouter.put("/recipes/:id", (request, response) => {
 progressRouter.get("/checklist", (_request, response) => {
   const rows = db.prepare(`
     SELECT id_objectif AS id, libelle_final AS title,
-           est_complete AS done, date_creation AS createdAt
+           est_complete AS done, date_creation AS createdAt,
+           est_predefini AS predefined, valide AS validated,
+           valeur_cible AS target
     FROM Objectif
     WHERE id_utilisateur = ?
     ORDER BY date_creation DESC, id_objectif DESC
   `).all(DEFAULT_USER_ID);
-  response.json(rows.map((row) => ({ ...row, done: Boolean(row.done) })));
+  response.json(rows.map((row) => ({
+    ...row,
+    done: Boolean(row.done),
+    predefined: Boolean(row.predefined),
+    validated: Boolean(row.validated),
+  })));
+});
+
+progressRouter.get("/checklist/templates", (_request, response) => {
+  const rows = db.prepare(`
+    SELECT id_objectif_pred AS id, categorie AS category, libelle_template AS template
+    FROM Objectif_predefini
+    WHERE id_objectif_pred IN (1, 2, 3, 4, 5, 6)
+    ORDER BY id_objectif_pred
+  `).all();
+  response.json(rows.map((row) => ({
+    id: row.id,
+    category: row.category,
+    template: row.template,
+    needsTarget: row.template.includes("{cible}"),
+    needsAnimal: row.template.includes("{animal}"),
+    needsCharacter: row.template.includes("{personnage}"),
+  })));
 });
 
 progressRouter.post("/checklist", (request, response) => {
   const title = typeof request.body.title === "string" ? request.body.title.trim() : "";
-  if (!title) return response.sendStatus(400);
+  const templateId = Number(request.body.templateId);
+  let finalTitle = title;
+  let target = null;
+
+  if (templateId) {
+    const template = db.prepare(`
+      SELECT id_objectif_pred AS id, categorie AS category, libelle_template AS template
+      FROM Objectif_predefini
+      WHERE id_objectif_pred = ? AND id_objectif_pred IN (1, 2, 3, 4, 5, 6)
+    `).get(templateId);
+    if (!template) return response.sendStatus(400);
+
+    finalTitle = template.template;
+    if (template.template.includes("{cible}")) {
+      target = Number(request.body.target);
+      if (!Number.isInteger(target) || target < 1) return response.sendStatus(400);
+      if (template.template.includes("niveau") && target > (template.category === "Animaux" ? 5 : 10)) return response.sendStatus(400);
+      if (!template.template.includes("niveau") && target > 999999999) return response.sendStatus(400);
+      finalTitle = finalTitle.replace("{cible}", String(target));
+    }
+    if (template.template.includes("{animal}")) {
+      const animalId = Number(request.body.animalId);
+      const animal = db.prepare("SELECT nom FROM Animal WHERE id_animal = ?").get(animalId);
+      if (!animal) return response.sendStatus(400);
+      finalTitle = finalTitle.replace("{animal}", animal.nom);
+    }
+    if (template.template.includes("{personnage}")) {
+      const characterId = Number(request.body.characterId);
+      const character = db.prepare("SELECT nom FROM Personnage WHERE id_perso = ?").get(characterId);
+      if (!character) return response.sendStatus(400);
+      finalTitle = finalTitle.replace("{personnage}", character.nom);
+    }
+  } else if (!finalTitle) {
+    return response.sendStatus(400);
+  }
+
   const result = db.prepare(`
-    INSERT INTO Objectif (id_utilisateur, libelle_final)
-    VALUES (?, ?)
-  `).run(DEFAULT_USER_ID, title);
+    INSERT INTO Objectif
+      (id_utilisateur, libelle_final, est_predefini, valeur_cible)
+    VALUES (?, ?, ?, ?)
+  `).run(DEFAULT_USER_ID, finalTitle, templateId ? 1 : 0, target);
+  if (templateId) {
+    db.prepare(`
+      INSERT INTO Objectif_modele (id_objectif, id_objectif_pred)
+      VALUES (?, ?)
+    `).run(Number(result.lastInsertRowid), templateId);
+  }
   response.status(201).json({
     id: Number(result.lastInsertRowid),
-    title,
+    title: finalTitle,
     done: false,
+    predefined: Boolean(templateId),
+    target,
   });
 });
 

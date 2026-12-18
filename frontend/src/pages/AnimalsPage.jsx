@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, Circle } from "lucide-react";
+import { Apple, Check, Circle } from "lucide-react";
 import { api } from "../api.js";
 import { PageHeader } from "../components/PageHeader.jsx";
 import AnimalDetailModal from "../components/AnimalDetailModal.jsx";
@@ -31,7 +31,7 @@ export default function AnimalsPage({ preferences, initialAnimalId }) {
     && (!unownedOnly || !animal.owned)
     && (biome === "Tous les biomes" || animal.biome === biome)
     && (availability === "Toutes les disponibilités"
-      || (availability === "Disponible aujourd’hui" ? animal.availableToday : !animal.availableToday)),
+      || (availability === "Disponible maintenant" ? animal.availableToday : !animal.availableToday)),
   ), [availableAnimals, availability, biome, search, unownedOnly]);
   const species = [...new Set(filtered.map((animal) => animal.species))];
 
@@ -40,20 +40,36 @@ export default function AnimalsPage({ preferences, initialAnimalId }) {
     setAnimals((current) => current.map((item) =>
       item.id === animal.id ? { ...item, owned: !item.owned } : item,
     ));
+    setSelected((current) => current?.id === animal.id
+      ? { ...current, owned: !current.owned }
+      : current);
   }
 
   async function feedAnimal(animal) {
+    if (animal.owned) return;
+    const nextFeedCount = Math.min(5, animal.feedCount + 1);
     await api.updateAnimal(animal.id, {
       nourri_aujourdhui: true,
-      nb_fois_nourri: animal.feedCount + 1,
+      nb_fois_nourri: nextFeedCount,
     });
     setAnimals((current) => current.map((item) =>
       item.id === animal.id
-        ? { ...item, fedToday: true, feedCount: item.feedCount + 1 }
+        ? { ...item, fedToday: true, feedCount: nextFeedCount }
         : item,
     ));
     setSelected((current) => current?.id === animal.id
-      ? { ...current, fedToday: true, feedCount: current.feedCount + 1 }
+      ? { ...current, fedToday: true, feedCount: nextFeedCount }
+      : current);
+  }
+
+  async function updateAnimalLevel(animal, level) {
+    const nextLevel = Math.max(0, Math.min(5, level));
+    await api.updateAnimal(animal.id, { niveau_amitie: nextLevel });
+    setAnimals((current) => current.map((item) =>
+      item.id === animal.id ? { ...item, level: nextLevel } : item,
+    ));
+    setSelected((current) => current?.id === animal.id
+      ? { ...current, level: nextLevel }
       : current);
   }
 
@@ -63,7 +79,7 @@ export default function AnimalsPage({ preferences, initialAnimalId }) {
       <div className="filters-row">
         <label className="filter-check"><input type="checkbox" checked={unownedOnly} onChange={(event) => setUnownedOnly(event.target.checked)} /> Non possédés</label>
         <select aria-label="Filtrer par biome" value={biome} onChange={(event) => setBiome(event.target.value)}><option>Tous les biomes</option>{biomes.filter((item) => preferences.extensions.includes(String(item.extensionId))).map((item) => <option key={item.id}>{item.name}</option>)}</select>
-        <select aria-label="Filtrer par disponibilité" value={availability} onChange={(event) => setAvailability(event.target.value)}><option>Toutes les disponibilités</option><option>Disponible aujourd’hui</option><option>Pas aujourd’hui</option></select>
+        <select aria-label="Filtrer par disponibilité" value={availability} onChange={(event) => setAvailability(event.target.value)}><option>Toutes les disponibilités</option><option>Disponible maintenant</option><option>Pas maintenant</option></select>
       </div>
       {species.map((group) => (
         <section className="animal-group" key={group}>
@@ -81,11 +97,19 @@ export default function AnimalsPage({ preferences, initialAnimalId }) {
                   <strong>{animal.name}</strong>
                   <small>{animal.biome}</small>
                 </button>
-                <div className="feed-dots" aria-label={`${animal.feedCount} nourrissages sur ${animal.feedsRequired} requis`}>
-                  {Array.from({ length: animal.feedsRequired }, (_, index) =>
-                    <Circle key={index} size={11} className={index < animal.feedCount ? "feed-dot filled" : "feed-dot"} />,
-                  )}
-                </div>
+                {animal.owned ? (
+                  <div className="friendship-dots" aria-label={`Niveau d’amitié ${animal.level ?? 0} sur 5`}>
+                    {Array.from({ length: 5 }, (_, index) =>
+                      <Circle key={index} size={11} className={index < (animal.level ?? 0) ? "friendship-dot filled" : "friendship-dot"} />,
+                    )}
+                  </div>
+                ) : (
+                  <div className="feed-dots" aria-label={`${Math.min(animal.feedCount, 5)} nourrissages sur 5 requis`}>
+                    {Array.from({ length: 5 }, (_, index) =>
+                      <Apple key={index} size={12} className={index < Math.min(animal.feedCount, 5) ? "feed-apple filled" : "feed-apple"} />,
+                    )}
+                  </div>
+                )}
               </article>
             ))}
           </div>
@@ -97,6 +121,7 @@ export default function AnimalsPage({ preferences, initialAnimalId }) {
           animal={selected}
           fedToday={selected.fedToday}
           onFeed={() => feedAnimal(selected)}
+          onLevelChange={(level) => updateAnimalLevel(selected, level)}
           onClose={() => setSelected(null)}
         />
       )}

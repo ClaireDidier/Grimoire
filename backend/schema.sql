@@ -172,6 +172,14 @@ CREATE TABLE IF NOT EXISTS Objectif_modele (
         ON UPDATE CASCADE ON DELETE RESTRICT
 );
 
+INSERT OR IGNORE INTO Objectif_predefini (id_objectif_pred, categorie, libelle_template) VALUES
+    (1, 'Monnaie du jeu', 'Avoir {cible} pièces étoile'),
+    (2, 'Monnaie du jeu', 'Avoir {cible} dreamlight'),
+    (3, 'Animaux', 'Monter {animal} au niveau {cible}'),
+    (4, 'Animaux', 'Nourrir {animal}'),
+    (5, 'Personnages', 'Monter {personnage} au niveau {cible}'),
+    (6, 'Personnages', 'Débloquer {personnage}');
+
 CREATE INDEX IF NOT EXISTS idx_personnage_extension
     ON Personnage (id_extension);
 CREATE INDEX IF NOT EXISTS idx_biome_extension

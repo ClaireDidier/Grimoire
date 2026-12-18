@@ -27,7 +27,10 @@ export const DEFAULT_USER_ID = 1;
 export function ensureDefaultUser() {
   db.prepare(
     "INSERT OR IGNORE INTO Utilisateur (id_utilisateur, pseudo) VALUES (?, ?)",
-  ).run(DEFAULT_USER_ID, "Ami");
+  ).run(DEFAULT_USER_ID, "Claire");
+  db.prepare(
+    "UPDATE Utilisateur SET pseudo = ? WHERE id_utilisateur = ? AND pseudo = ?",
+  ).run("Claire", DEFAULT_USER_ID, "Ami");
   return DEFAULT_USER_ID;
 }
 

@@ -12,7 +12,7 @@ export default function CharacterDetailModal({ character, level, onLevelChange, 
             <p className="eyebrow">{character.role}</p>
             <h2 id="character-modal-title">{character.name}</h2>
             <div className="level-control">
-              <button className="icon-button" onClick={() => onLevelChange(Math.max(1, level - 1))} aria-label="Diminuer le niveau"><Minus size={16} /></button>
+              <button className="icon-button" onClick={() => onLevelChange(Math.max(0, level - 1))} aria-label="Diminuer le niveau"><Minus size={16} /></button>
               <span>Niveau d’amitié <strong>{level}/10</strong></span>
               <button className="icon-button" onClick={() => onLevelChange(Math.min(10, level + 1))} aria-label="Augmenter le niveau"><Plus size={16} /></button>
             </div>
@@ -26,9 +26,10 @@ export default function CharacterDetailModal({ character, level, onLevelChange, 
           <p><BriefcaseBusiness size={16} /><span><b>Rôle</b>{character.role}</span></p>
         </div>
 
-        <label className="check-row">
-          <input type="checkbox" checked={Boolean(character.owned)} onChange={(event) => onOwnedChange(event.target.checked)} />
-          Personnage possédé
+        <label className="possession-toggle">
+          <input type="checkbox" checked={Boolean(character.owned)} disabled={level > 0} onChange={(event) => onOwnedChange(event.target.checked)} />
+          <span aria-hidden="true">✓</span>
+          <strong>Personnage possédé</strong>
         </label>
 
         <section className="daily-tracker">

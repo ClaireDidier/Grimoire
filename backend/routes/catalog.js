@@ -23,10 +23,23 @@ catalogRouter.get("/biomes", (_request, response) => {
   response.json(rows);
 });
 
-function isAvailableToday(schedule) {
-  if (!schedule || /Tous les jours/i.test(schedule)) return true;
+function isAvailableNow(schedule, now = new Date()) {
+  if (!schedule) return false;
   const dayNames = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
-  return schedule.toLocaleLowerCase("fr").includes(dayNames[new Date().getDay()]);
+  const normalized = schedule.toLocaleLowerCase("fr");
+  if (!/Tous les jours/i.test(schedule)
+    && !normalized.includes(dayNames[now.getDay()])) return false;
+  if (/24h\s*\/\s*24|24h\/24/i.test(schedule)) return true;
+
+  const times = [...schedule.matchAll(/(\d{1,2})h(\d{2})/g)].map((match) =>
+    Number(match[1]) * 60 + Number(match[2]),
+  );
+  if (times.length < 2) return false;
+
+  const [start, end] = times;
+  const current = now.getHours() * 60 + now.getMinutes();
+  if (start <= end) return current >= start && current <= end;
+  return current >= start || current <= end;
 }
 
 catalogRouter.get("/animals", (request, response) => {
@@ -56,7 +69,7 @@ catalogRouter.get("/animals", (request, response) => {
 
   const rows = db.prepare(sql).all(...parameters);
   let animals = rows.map((animal) => {
-    const availableToday = isAvailableToday(animal.horaires_apparition);
+    const availableToday = isAvailableNow(animal.horaires_apparition);
     const match = animal.mode_deblocage && animal.mode_deblocage.match(/(\d+)\s*fois/i);
     return {
       id: animal.id_animal,
@@ -88,7 +101,7 @@ catalogRouter.put("/animals/:id", (request, response) => {
   const { possede, nb_fois_nourri, nourri_aujourdhui, niveau_amitie } = request.body;
   if (!Number.isInteger(id)) return response.sendStatus(400);
   if (nb_fois_nourri !== undefined && (!Number.isInteger(nb_fois_nourri) || nb_fois_nourri < 0)) return response.sendStatus(400);
-  if (niveau_amitie !== undefined && (!Number.isInteger(niveau_amitie) || niveau_amitie < 0 || niveau_amitie > 10)) return response.sendStatus(400);
+  if (niveau_amitie !== undefined && (!Number.isInteger(niveau_amitie) || niveau_amitie < 0 || niveau_amitie > 5)) return response.sendStatus(400);
   if (!db.prepare("SELECT 1 FROM Animal WHERE id_animal = ?").get(id)) return response.sendStatus(404);
 
   const existing = db.prepare(
@@ -157,7 +170,7 @@ catalogRouter.get("/characters", (request, response) => {
     shopHours: person.horaires_magasin,
     extension: person.id_extension,
     extensionName: person.extensionName,
-    owned: Boolean(person.possede),
+    owned: Boolean(person.possede) || person.niveau_amitie > 0,
     level: person.niveau_amitie,
     daily: {
       discussed: person.discussion_quotidienne === "1",
@@ -202,7 +215,7 @@ catalogRouter.get("/characters/:id", (request, response) => {
     shopHours: person.horaires_magasin,
     extension: person.id_extension,
     extensionName: person.extensionName,
-    owned: Boolean(person.possede),
+    owned: Boolean(person.possede) || person.niveau_amitie > 0,
     level: person.niveau_amitie,
     daily: {
       discussed: person.discussion_quotidienne === "1",
@@ -217,6 +230,9 @@ catalogRouter.put("/characters/:id", (request, response) => {
   if (!db.prepare("SELECT 1 FROM Personnage WHERE id_perso = ?").get(id)) return response.sendStatus(404);
   if (body.niveau_amitie !== undefined &&
       (!Number.isInteger(body.niveau_amitie) || body.niveau_amitie < 0 || body.niveau_amitie > 10)) return response.sendStatus(400);
+  const effectivePossede = body.niveau_amitie !== undefined
+    ? (body.niveau_amitie > 0 ? 1 : (body.possede === undefined ? 0 : Number(Boolean(body.possede))))
+    : (body.possede === undefined ? null : Number(Boolean(body.possede)));
 
   const existing = db.prepare(
     "SELECT * FROM Debloque_perso WHERE id_utilisateur = ? AND id_perso = ?",
@@ -228,7 +244,7 @@ catalogRouter.put("/characters/:id", (request, response) => {
          cadeau_1, cadeau_2, cadeau_3, cadeau_1_valide, cadeau_2_valide, cadeau_3_valide)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(DEFAULT_USER_ID, id,
-      body.possede === undefined ? 0 : Number(Boolean(body.possede)),
+      effectivePossede ?? 0,
       body.niveau_amitie === undefined ? 0 : body.niveau_amitie,
       body.discussion_quotidienne === undefined ? "0" : String(body.discussion_quotidienne),
       body.cadeau1 ?? null, body.cadeau2 ?? null, body.cadeau3 ?? null,
@@ -249,7 +265,7 @@ catalogRouter.put("/characters/:id", (request, response) => {
         cadeau_3_valide = COALESCE(?, cadeau_3_valide)
       WHERE id_utilisateur = ? AND id_perso = ?
     `).run(
-      body.possede === undefined ? null : Number(Boolean(body.possede)),
+      effectivePossede,
       body.niveau_amitie === undefined ? null : body.niveau_amitie,
       body.discussion_quotidienne === undefined ? null : String(body.discussion_quotidienne),
       body.cadeau1 === undefined ? null : body.cadeau1,

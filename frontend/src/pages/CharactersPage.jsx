@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Clock3, Home, MapPin, Utensils } from "lucide-react";
+import { Check, Circle } from "lucide-react";
 import { api } from "../api.js";
 import { PageHeader } from "../components/PageHeader.jsx";
 import CharacterDetailModal from "../components/CharacterDetailModal.jsx";
@@ -36,22 +36,47 @@ export default function CharactersPage({ preferences, initialCharacterId }) {
     && (extension === "Toutes les extensions" || String(character.extension) === extension),
   ), [availableCharacters, extension, role, search, underTen]);
 
+  function getCurrentLocation(character) {
+    const now = new Date();
+    const minutes = now.getHours() * 60 + now.getMinutes();
+    const inSchedule = (schedule) => {
+      if (!schedule) return false;
+      return schedule.split("/").some((range) => {
+        const times = [...range.matchAll(/(\d{1,2})h(?:(\d{2}))?/g)].map((match) =>
+          Number(match[1]) * 60 + Number(match[2] ?? 0),
+        );
+        if (times.length < 2) return false;
+        const [start, end] = times;
+        return start <= end ? minutes >= start && minutes <= end : minutes >= start || minutes <= end;
+      });
+    };
+
+    if (inSchedule(character.restaurantHours)) return "Restaurant";
+    if (inSchedule(character.shopHours)) return "Magasin";
+    if (inSchedule(character.sleepHours)) return "Maison";
+    return "Village";
+  }
+
   async function updateCharacter(id, data) {
-    await api.updateCharacter(id, data);
+    const level = data.niveau_amitie;
+    const update = level !== undefined
+      ? { ...data, possede: level > 0 }
+      : data;
+    await api.updateCharacter(id, update);
     setCharacters((current) => current.map((character) =>
       character.id === id
         ? {
             ...character,
-            ...data,
-            level: data.niveau_amitie ?? character.level,
-            owned: data.possede ?? character.owned,
-            daily: data.discussion_quotidienne !== undefined
+            ...update,
+            level: update.niveau_amitie ?? character.level,
+            owned: update.possede ?? character.owned,
+            daily: update.discussion_quotidienne !== undefined
               ? {
-                  discussed: data.discussion_quotidienne,
+                  discussed: update.discussion_quotidienne,
                   gifts: [
-                    Boolean(data.cadeau1_valide),
-                    Boolean(data.cadeau2_valide),
-                    Boolean(data.cadeau3_valide),
+                    Boolean(update.cadeau1_valide),
+                    Boolean(update.cadeau2_valide),
+                    Boolean(update.cadeau3_valide),
                   ],
                 }
               : character.daily,
@@ -71,12 +96,25 @@ export default function CharactersPage({ preferences, initialCharacterId }) {
       <p className="results-note">{filtered.length} personnage{filtered.length !== 1 ? "s" : ""}</p>
       <div className="character-grid">
         {filtered.map((character) => (
-          <button className="character-card" key={character.id} onClick={() => setSelected(character)}>
-            <span className="card-topline"><span className="level-badge">♡ {character.level}</span></span>
-            <span className="character-avatar">✦</span>
-            <strong className="card-name">{character.name}</strong>
-            <span className="card-role">{character.role}</span>
-          </button>
+          <article className={`character-card${character.owned ? " owned" : ""}`} key={character.id}>
+            <label className="owned-toggle" onClick={(event) => event.stopPropagation()}>
+              <input type="checkbox" checked={character.owned} disabled={character.level > 0} onChange={() => updateCharacter(character.id, { possede: !character.owned })} />
+              <span><Check size={13} /></span><span className="sr-only">Possédé : {character.name}</span>
+            </label>
+            {character.owned && (
+              <span className="character-location-badge">{getCurrentLocation(character)}</span>
+            )}
+            <button className="character-card-content" onClick={() => setSelected(character)}>
+              <span className="character-avatar">✦</span>
+              <div className="friendship-dots character-friendship-dots" aria-label={`Niveau d’amitié ${character.level ?? 0} sur 10`}>
+                {Array.from({ length: 10 }, (_, index) =>
+                  <Circle key={index} size={8} className={index < (character.level ?? 0) ? "friendship-dot filled" : "friendship-dot"} />,
+                )}
+              </div>
+              <strong className="card-name">{character.name}</strong>
+              <span className="card-role">{character.role}</span>
+            </button>
+          </article>
         ))}
         {!filtered.length && <p className="empty-state">Aucun personnage ne correspond à ces filtres.</p>}
       </div>
@@ -84,13 +122,14 @@ export default function CharactersPage({ preferences, initialCharacterId }) {
         <CharacterDetailModal
           character={selected}
           onOwnedChange={(owned) => {
+            if (selected.level > 0 && !owned) return;
             updateCharacter(selected.id, { possede: owned });
             setSelected((current) => ({ ...current, owned }));
           }}
           level={selected.level}
           onLevelChange={(level) => {
-            updateCharacter(selected.id, { niveau_amitie: level });
-            setSelected((current) => ({ ...current, level }));
+            updateCharacter(selected.id, { niveau_amitie: level, possede: level > 0 });
+            setSelected((current) => ({ ...current, level, owned: level > 0 }));
           }}
           daily={selected.daily ?? { discussed: false, gifts: [false, false, false] }}
           onDailyChange={(daily) => {

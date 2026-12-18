@@ -7,7 +7,7 @@ playerRouter.get("/player", (_request, response) => {
   const player = db.prepare(
     "SELECT id_utilisateur AS id, pseudo FROM Utilisateur WHERE id_utilisateur = ?",
   ).get(DEFAULT_USER_ID);
-  response.json(player ?? { id: DEFAULT_USER_ID, pseudo: "Ami" });
+  response.json(player ?? { id: DEFAULT_USER_ID, pseudo: "Claire" });
 });
 
 playerRouter.put("/player", (request, response) => {

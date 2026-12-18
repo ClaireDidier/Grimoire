@@ -6,6 +6,7 @@ import CharactersPage from "./pages/CharactersPage.jsx";
 import GuidesPage from "./pages/GuidesPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import ResourcesPage from "./pages/ResourcesPage.jsx";
+import { api } from "./api.js";
 
 function getLocalDateKey() {
   const date = new Date();
@@ -34,6 +35,12 @@ function AppLayout() {
     extensions: ["1", "2", "3"],
   });
   const today = getLocalDateKey();
+
+  useEffect(() => {
+    api.getPlayer()
+      .then((player) => setPreferences((current) => ({ ...current, name: player.pseudo })))
+      .catch(() => {});
+  }, [setPreferences]);
 
   return (
     <div className="app-shell">

@@ -53,7 +53,11 @@ export const api = {
   },
   updateRecipe: (id, obtained) => request(`/recipes/${id}`, { method: "PUT", body: JSON.stringify({ obtenu: obtained }) }),
   getChecklist: () => request("/checklist"),
-  addChecklistItem: (title) => request("/checklist", { method: "POST", body: JSON.stringify({ title }) }),
+  getChecklistTemplates: () => request("/checklist/templates"),
+  addChecklistItem: (data) => request("/checklist", {
+    method: "POST",
+    body: JSON.stringify(typeof data === "string" ? { title: data } : data),
+  }),
   updateChecklistItem: (id, done) => request(`/checklist/${id}`, { method: "PUT", body: JSON.stringify({ termine: done }) }),
   deleteChecklistItem: (id) => request(`/checklist/${id}`, { method: "DELETE" }),
   getPlayer: () => request("/player"),

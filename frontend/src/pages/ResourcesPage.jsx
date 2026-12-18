@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Check } from "lucide-react";
 import { api } from "../api.js";
 import { PageHeader } from "../components/PageHeader.jsx";
 
@@ -39,15 +40,17 @@ export default function ResourcesPage() {
       <div className="resource-grid">
         {filtered.map((resource) => (
           <article className={`resource-card${resource.obtained ? " obtained" : ""}`} key={resource.id}>
+            <label className="owned-toggle" onClick={(event) => event.stopPropagation()}>
+              <input type="checkbox" checked={resource.obtained} onChange={() => toggleObtained(resource)} />
+              <span><Check size={13} /></span><span className="sr-only">Obtenue : {resource.name}</span>
+            </label>
+            <span className="resource-emoji" aria-hidden="true">{resource.emoji || "✦"}</span>
             <div className="resource-card-title"><strong>{resource.name}</strong><span className="resource-tag">{resource.category}</span></div>
             <div className="resource-facts">
               <span><small>Vente</small><b>{resource.salePrice ?? "—"} pièces</b></span>
               <span><small>Énergie</small><b>{resource.energy === null ? "—" : `+${resource.energy}`}</b></span>
               <span><small>Biome</small><b>{resource.biome ?? "—"}</b></span>
             </div>
-            <button className="button button-secondary" onClick={() => toggleObtained(resource)}>
-              {resource.obtained ? "Obtenue ✓" : "Marquer obtenue"}
-            </button>
           </article>
         ))}
         {!filtered.length && <p className="empty-state">Aucun résultat dans cette catégorie.</p>}
