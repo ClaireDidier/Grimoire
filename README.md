@@ -25,4 +25,11 @@ Pour suivre les étapes de conception, rendez-vous dans le dossier `Trace de con
     npm install
     npm run dev
 
+## Afficher l'interface sur un téléphone
+
+1. Vérifier que l'ordinateur et le téléphone sont connectés au même réseau Wi-Fi.
+2. Démarrer le backend avec `npm start --prefix backend`.
+3. Démarrer Vite avec `npm run dev --prefix frontend`.
+4. Ouvrir l'adresse réseau indiquée par Vite dans le terminal
+
 Bonne lecture !

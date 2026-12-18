@@ -14,6 +14,7 @@ accessoires des fiches de personnages, animaux et ressources.
 - Remplacement de « UN PEU D'ATTENTION » par « COUP D'OEIL RAPIDE ».
 - Conservation de la section des animaux à découvrir, sans le libellé « RENCONTRES DU JOUR ».
 - Harmonisation de la taille des fiches rapides personnages et animaux sur la page d'accueil.
+- Configuration de Vite pour écouter sur le réseau local et documentation des étapes d'accès depuis un téléphone.
 - Suppression des descriptions des pages Personnages, Animaux et Ressources.
 - Remplacement du contenu de la page Aides par une courte description de
   l'application.
