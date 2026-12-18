@@ -79,55 +79,77 @@ Ce document contient les données du catalogue du jeu (Extensions, Personnages, 
 
 | id_animal | nom | type | mode_deblocage | horaires_apparition | nourriture_favorite | approche | biome | id_extension |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | Écureuil classique | Écureuil | Nourrissage (2 fois) | Tous les jours (24h/24) | Cacahuète | Approche directe | Esplanade | 1 |
-| 2 | Écureuil noir | Écureuil | Nourrissage (2 fois) | Tous les jours (24h/24) | Cacahuète | Approche directe | Esplanade | 1 |
-| 3 | Écureuil gris | Écureuil | Nourrissage (2 fois) | Tous les jours (24h/24) | Cacahuète | Approche directe | Esplanade | 1 |
-| 4 | Écureuil roux | Écureuil | Nourrissage (2 fois) | Tous les jours (24h/24) | Cacahuète | Approche directe | Esplanade | 1 |
-| 5 | Écureuil blanc | Écureuil | Nourrissage (2 fois) | Dimanche (10h00 - 16h00) | Cacahuète | Approche directe | Esplanade | 1 |
-| 6 | Lapin classique | Lapin | Nourrissage (3 fois) | Tous les jours (24h/24) | Carotte | Poursuite (3 fois) | Prairie Tranquille | 1 |
-| 7 | Lapin blanc | Lapin | Nourrissage (3 fois) | Tous les jours (24h/24) | Carotte | Poursuite (3 fois) | Prairie Tranquille | 1 |
-| 8 | Lapin noir | Lapin | Nourrissage (3 fois) | Tous les jours (24h/24) | Carotte | Poursuite (3 fois) | Prairie Tranquille | 1 |
-| 9 | Lapin marron | Lapin | Nourrissage (3 fois) | Tous les jours (24h/24) | Carotte | Poursuite (3 fois) | Prairie Tranquille | 1 |
+| 1 | Écureuil classique | Écureuil | Nourrissage (2 fois) | Lun-Dim (00h00 - 23h59) | Cacahuète | Approche directe | Esplanade | 1 |
+| 2 | Écureuil noir | Écureuil | Nourrissage (2 fois) | Lun, Mer, Ven, Sam (00h00 - 23h59) | Cacahuète | Approche directe | Esplanade | 1 |
+| 3 | Écureuil gris | Écureuil | Nourrissage (2 fois) | Mar, Jeu, Dim (00h00 - 23h59) | Cacahuète | Approche directe | Esplanade | 1 |
+| 4 | Écureuil roux | Écureuil | Nourrissage (2 fois) | Lun, Mar, Jeu, Ven, Dim (00h00 - 23h59) | Cacahuète | Approche directe | Esplanade | 1 |
+| 5 | Écureuil blanc | Écureuil | Nourrissage (2 fois) | Dimanche (00h00 - 06h00) | Cacahuète | Approche directe | Esplanade | 1 |
+| 6 | Lapin classique | Lapin | Nourrissage (3 fois) | Lun-Dim (00h00 - 23h59) | Carotte | Poursuite (3 fois) | Prairie Tranquille | 1 |
+| 7 | Lapin blanc | Lapin | Nourrissage (3 fois) | Lun, Mer, Ven, Sam (00h00 - 23h59) | Carotte | Poursuite (3 fois) | Prairie Tranquille | 1 |
+| 8 | Lapin noir | Lapin | Nourrissage (3 fois) | Mar, Jeu, Dim (00h00 - 23h59) | Carotte | Poursuite (3 fois) | Prairie Tranquille | 1 |
+| 9 | Lapin marron | Lapin | Nourrissage (3 fois) | Lun, Mer, Ven, Dim (00h00 - 23h59) | Carotte | Poursuite (3 fois) | Prairie Tranquille | 1 |
 | 10 | Lapin calicot | Lapin | Nourrissage (3 fois) | Jeudi (08h00 - 14h00) | Carotte | Poursuite (3 fois) | Prairie Tranquille | 1 |
-| 11 | Tortue de mer classique | Tortue | Nourrissage (3 fois) | Tous les jours (24h/24) | Algue | Attendre qu'elle sorte la tête | Plage Enchantée | 1 |
-| 12 | Tortue de mer brune | Tortue | Nourrissage (3 fois) | Tous les jours (24h/24) | Algue | Attendre qu'elle sorte la tête | Plage Enchantée | 1 |
-| 13 | Tortue de mer violette | Tortue | Nourrissage (3 fois) | Tous les jours (24h/24) | Algue | Attendre qu'elle sorte la tête | Plage Enchantée | 1 |
-| 14 | Tortue de mer blanche | Tortue | Nourrissage (3 fois) | Tous les jours (24h/24) | Algue | Attendre qu'elle sorte la tête | Plage Enchantée | 1 |
+| 11 | Tortue de mer classique | Tortue | Nourrissage (3 fois) | Lun-Dim (00h00 - 23h59) | Algue | Attendre qu'elle sorte la tête | Plage Enchantée | 1 |
+| 12 | Tortue de mer brune | Tortue | Nourrissage (3 fois) | Mar, Jeu, Sam, Dim (00h00 - 23h59) | Algue | Attendre qu'elle sorte la tête | Plage Enchantée | 1 |
+| 13 | Tortue de mer violette | Tortue | Nourrissage (3 fois) | Lun, Mer, Ven (00h00 - 23h59) | Algue | Attendre qu'elle sorte la tête | Plage Enchantée | 1 |
+| 14 | Tortue de mer blanche | Tortue | Nourrissage (3 fois) | Lun, Mar, Ven, Sam (00h00 - 23h59) | Algue | Attendre qu'elle sorte la tête | Plage Enchantée | 1 |
 | 15 | Tortue de mer noire | Tortue | Nourrissage (3 fois) | Lundi (10h00 - 16h00) | Algue | Attendre qu'elle sorte la tête | Plage Enchantée | 1 |
-| 16 | Raton laveur classique | Raton laveur | Nourrissage (4 fois) | Tous les jours (24h/24) | Myrtille | 1-2-3 Soleil | Forêt du Courage | 1 |
-| 17 | Raton laveur rouge | Raton laveur | Nourrissage (4 fois) | Tous les jours (24h/24) | Myrtille | 1-2-3 Soleil | Forêt du Courage | 1 |
-| 18 | Raton laveur noir | Raton laveur | Nourrissage (4 fois) | Tous les jours (24h/24) | Myrtille | 1-2-3 Soleil | Forêt du Courage | 1 |
-| 19 | Raton laveur blanc | Raton laveur | Nourrissage (4 fois) | Tous les jours (24h/24) | Myrtille | 1-2-3 Soleil | Forêt du Courage | 1 |
+| 16 | Raton laveur classique | Raton laveur | Nourrissage (4 fois) | Lun, Mar, Mer, Jeu, Ven, Sam, Dim (00h00 - 23h59) | Myrtille | 1-2-3 Soleil | Forêt du Courage | 1 |
+| 17 | Raton laveur rouge | Raton laveur | Nourrissage (4 fois) | Mar, Jeu, Sam (00h00 - 23h59) | Myrtille | 1-2-3 Soleil | Forêt du Courage | 1 |
+| 18 | Raton laveur noir | Raton laveur | Nourrissage (4 fois) | Lun, Ven, Dim (00h00 - 23h59) | Myrtille | 1-2-3 Soleil | Forêt du Courage | 1 |
+| 19 | Raton laveur blanc | Raton laveur | Nourrissage (4 fois) | Mer, Sam, Dim (00h00 - 23h59) | Myrtille | 1-2-3 Soleil | Forêt du Courage | 1 |
 | 20 | Raton laveur bleu | Raton laveur | Nourrissage (4 fois) | Mercredi (16h00 - 22h00) | Myrtille | 1-2-3 Soleil | Forêt du Courage | 1 |
-| 21 | Crocodile classique | Crocodile | Nourrissage (4 fois) | Tous les jours (24h/24) | Homard | 1-2-3 Soleil | Bayou de la Confiance | 1 |
-| 22 | Crocodile bleu | Crocodile | Nourrissage (4 fois) | Tous les jours (24h/24) | Homard | 1-2-3 Soleil | Bayou de la Confiance | 1 |
-| 23 | Crocodile doré | Crocodile | Nourrissage (4 fois) | Tous les jours (24h/24) | Homard | 1-2-3 Soleil | Bayou de la Confiance | 1 |
-| 24 | Crocodile rouge | Crocodile | Nourrissage (4 fois) | Tous les jours (24h/24) | Homard | 1-2-3 Soleil | Bayou de la Confiance | 1 |
+| 21 | Crocodile classique | Crocodile | Nourrissage (4 fois) | Lun-Dim (00h00 - 23h59) | Homard | 1-2-3 Soleil | Bayou de la Confiance | 1 |
+| 22 | Crocodile bleu | Crocodile | Nourrissage (4 fois) | Mar, Jeu, Dim (00h00 - 23h59) | Homard | 1-2-3 Soleil | Bayou de la Confiance | 1 |
+| 23 | Crocodile doré | Crocodile | Nourrissage (4 fois) | Lun, Mer, Ven, Sam (00h00 - 23h59) | Homard | 1-2-3 Soleil | Bayou de la Confiance | 1 |
+| 24 | Crocodile rouge | Crocodile | Nourrissage (4 fois) | Mar, Ven, Sam (00h00 - 23h59) | Homard | 1-2-3 Soleil | Bayou de la Confiance | 1 |
 | 25 | Crocodile blanc | Crocodile | Nourrissage (4 fois) | Dimanche (18h00 - 00h00) | Homard | 1-2-3 Soleil | Bayou de la Confiance | 1 |
-| 26 | Souimanga doré | Souimanga | Nourrissage (4 fois) | Tous les jours (24h/24) | Asclépiade orange | Poursuite (3 fois) | Plateau Ensoleillé | 1 |
-| 27 | Souimanga émeraude | Souimanga | Nourrissage (4 fois) | Tous les jours (24h/24) | Passion verte | Poursuite (3 fois) | Plateau Ensoleillé | 1 |
-| 28 | Souimanga rouge | Souimanga | Nourrissage (4 fois) | Tous les jours (24h/24) | Broméliacée rouge | Poursuite (3 fois) | Plateau Ensoleillé | 1 |
-| 29 | Souimanga turquoise | Souimanga | Nourrissage (4 fois) | Tous les jours (24h/24) | Lys de la passion bleu | Poursuite (3 fois) | Plateau Ensoleillé | 1 |
+| 26 | Souimanga doré | Souimanga | Nourrissage (4 fois) | Lun-Dim (00h00 - 23h59) | Asclépiade orange | Poursuite (3 fois) | Plateau Ensoleillé | 1 |
+| 27 | Souimanga émeraude | Souimanga | Nourrissage (4 fois) | Mar, Jeu, Sam (00h00 - 23h59) | Passion verte | Poursuite (3 fois) | Plateau Ensoleillé | 1 |
+| 28 | Souimanga rouge | Souimanga | Nourrissage (4 fois) | Lun, Mer, Ven, Dim (00h00 - 23h59) | Broméliacée rouge | Poursuite (3 fois) | Plateau Ensoleillé | 1 |
+| 29 | Souimanga turquoise | Souimanga | Nourrissage (4 fois) | Lun, Mar, Jeu, Sam (00h00 - 23h59) | Lys de la passion bleu | Poursuite (3 fois) | Plateau Ensoleillé | 1 |
 | 30 | Souimanga orchidée | Souimanga | Nourrissage (4 fois) | Vendredi (09h00 - 15h00) | Impératrice rose | Poursuite (3 fois) | Plateau Ensoleillé | 1 |
-| 31 | Renard classique | Renard | Nourrissage (5 fois) | Tous les jours (24h/24) | Esturgeon blanc | Poursuite (3 fois) | Hauteurs Glacées | 1 |
-| 32 | Renard noir | Renard | Nourrissage (5 fois) | Tous les jours (24h/24) | Esturgeon blanc | Poursuite (3 fois) | Hauteurs Glacées | 1 |
-| 33 | Renard bleu | Renard | Nourrissage (5 fois) | Tous les jours (24h/24) | Esturgeon blanc | Poursuite (3 fois) | Hauteurs Glacées | 1 |
-| 34 | Renard blanc | Renard | Nourrissage (5 fois) | Tous les jours (24h/24) | Esturgeon blanc | Poursuite (3 fois) | Hauteurs Glacées | 1 |
-| 35 | Renard rouge | Renard | Nourrissage (5 fois) | Samedi (16h00 - 22h00) | Esturgeon blanc | Poursuite (3 fois) | Hauteurs Glacées | 1 |
-| 36 | Corbeau classique | Corbeau | Nourrissage (5 fois) | Tous les jours (24h/24) | Tout plat 5 étoiles | Attendre qu'il arrête de tourner | Terres Oubliées | 1 |
-| 37 | Corbeau blanc | Corbeau | Nourrissage (5 fois) | Tous les jours (24h/24) | Tout plat 5 étoiles | Attendre qu'il arrête de tourner | Terres Oubliées | 1 |
-| 38 | Corbeau rouge | Corbeau | Nourrissage (5 fois) | Tous les jours (24h/24) | Tout plat 5 étoiles | Attendre qu'il arrête de tourner | Terres Oubliées | 1 |
-| 39 | Corbeau bleu | Corbeau | Nourrissage (5 fois) | Tous les jours (24h/24) | Tout plat 5 étoiles | Attendre qu'il arrête de tourner | Terres Oubliées | 1 |
+| 31 | Renard classique | Renard | Nourrissage (5 fois) | Lun-Dim (00h00 - 23h59) | Esturgeon blanc | Poursuite (3 fois) | Hauteurs Glacées | 1 |
+| 32 | Renard noir | Renard | Nourrissage (5 fois) | Lun, Mer, Ven (00h00 - 23h59) | Esturgeon blanc | Poursuite (3 fois) | Hauteurs Glacées | 1 |
+| 33 | Renard bleu | Renard | Nourrissage (5 fois) | Mar, Jeu, Dim (00h00 - 23h59) | Esturgeon blanc | Poursuite (3 fois) | Hauteurs Glacées | 1 |
+| 34 | Renard blanc | Renard | Nourrissage (5 fois) | Lun, Jeu, Sam, Dim (00h00 - 23h59) | Esturgeon blanc | Poursuite (3 fois) | Hauteurs Glacées | 1 |
+| 35 | Renard rouge | Renard | Nourrissage (5 fois) | Samedi (02h00 - 08h00) | Esturgeon blanc | Poursuite (3 fois) | Hauteurs Glacées | 1 |
+| 36 | Corbeau classique | Corbeau | Nourrissage (5 fois) | Lun-Dim (00h00 - 23h59) | Tout plat 5 étoiles | Attendre qu'il arrête de tourner | Terres Oubliées | 1 |
+| 37 | Corbeau blanc | Corbeau | Nourrissage (5 fois) | Mar, Jeu, Dim (00h00 - 23h59) | Tout plat 5 étoiles | Attendre qu'il arrête de tourner | Terres Oubliées | 1 |
+| 38 | Corbeau rouge | Corbeau | Nourrissage (5 fois) | Lun, Mer, Ven (00h00 - 23h59) | Tout plat 5 étoiles | Attendre qu'il arrête de tourner | Terres Oubliées | 1 |
+| 39 | Corbeau bleu | Corbeau | Nourrissage (5 fois) | Mer, Ven, Sam (00h00 - 23h59) | Tout plat 5 étoiles | Attendre qu'il arrête de tourner | Terres Oubliées | 1 |
 | 40 | Corbeau marron | Corbeau | Nourrissage (5 fois) | Mardi (18h00 - 00h00) | Tout plat 5 étoiles | Attendre qu'il arrête de tourner | Terres Oubliées | 1 |
-| 41 | Singe classique | Singe | Nourrissage (3 fois) | Tous les jours (24h/24) | Banana Split | Poursuite (3 fois) | Port Antique | 2 |
-| 42 | Singe rouge et beige | Singe | Nourrissage (3 fois) | Tous les jours (24h/24) | Banana Split | Poursuite (3 fois) | Port Antique | 2 |
-| 43 | Cobra classique | Cobra | Nourrissage (4 fois) | Tous les jours (24h/24) | Œuf | 1-2-3 Soleil | Dunes Scintillantes | 2 |
-| 44 | Cobra rose et jaune | Cobra | Nourrissage (4 fois) | Tous les jours (24h/24) | Œuf | 1-2-3 Soleil | Dunes Scintillantes | 2 |
-| 45 | Capybara classique | Capybara | Nourrissage (3 fois) | Tous les jours (24h/24) | Chou | Approche directe | Méandres Sauvages | 2 |
-| 46 | Capybara rayé | Capybara | Nourrissage (3 fois) | Tous les jours (24h/24) | Chou | Approche directe | Méandres Sauvages | 2 |
-| 47 | Hibou brun | Hibou | Nourrissage (3 fois) | Tous les jours (24h/24) | Orge | Approche directe | La Reliure | 3 |
-| 48 | Dragon vert | Dragon | Nourrissage (4 fois) | Tous les jours (24h/24) | Magma / Glace pure | Attendre qu'il se calme | Le Comté | 3 |
-| 49 | Pégase rose | Pégase | Nourrissage (4 fois) | Tous les jours (24h/24) | Tout plat végétarien 4-5 étoiles | Poursuite (3 fois) | Mythopie | 3 |
+| 41 | Singe classique | Singe | Nourrissage (3 fois) | Lun-Dim (00h00 - 23h59) | Banana Split | Poursuite (3 fois) | Port Antique | 2 |
+| 42 | Singe rouge et beige | Singe | Nourrissage (3 fois) | Lun, Mer, Ven, Dim (00h00 - 23h59) | Banana Split | Poursuite (3 fois) | Port Antique | 2 |
+| 43 | Singe noir et gris | Singe | Nourrissage (3 fois) | Mar, Jeu, Sam (00h00 - 23h59) | Banana Split | Poursuite (3 fois) | Port Antique | 2 |
+| 44 | Singe bleu et blanc | Singe | Nourrissage (3 fois) | Lun, Jeu, Ven (00h00 - 23h59) | Banana Split | Poursuite (3 fois) | Port Antique | 2 |
+| 45 | Singe beige | Singe | Nourrissage (3 fois) | Mer, Sam, Dim (00h00 - 23h59) | Banana Split | Poursuite (3 fois) | Port Antique | 2 |
+| 46 | Cobra classique | Cobra | Nourrissage (4 fois) | Lun-Dim (00h00 - 23h59) | Œuf | 1-2-3 Soleil | Dunes Scintillantes | 2 |
+| 47 | Cobra rose et jaune | Cobra | Nourrissage (4 fois) | Lun, Mer, Ven (00h00 - 23h59) | Œuf | 1-2-3 Soleil | Dunes Scintillantes | 2 |
+| 48 | Cobra rouge et blanc | Cobra | Nourrissage (4 fois) | Mar, Jeu, Dim (00h00 - 23h59) | Œuf | 1-2-3 Soleil | Dunes Scintillantes | 2 |
+| 49 | Cobra bleu et rouge | Cobra | Nourrissage (4 fois) | Mer, Sam (00h00 - 23h59) | Œuf | 1-2-3 Soleil | Dunes Scintillantes | 2 |
+| 50 | Cobra vert et blanc | Cobra | Nourrissage (4 fois) | Jeudi (06h00 - 12h00) | Œuf | 1-2-3 Soleil | Dunes Scintillantes | 2 |
+| 51 | Capybara classique | Capybara | Nourrissage (3 fois) | Lun-Dim (00h00 - 23h59) | Chou | Approche directe | Méandres Sauvages | 2 |
+| 52 | Capybara rayé | Capybara | Nourrissage (3 fois) | Mar, Jeu, Sam (00h00 - 23h59) | Chou | Approche directe | Méandres Sauvages | 2 |
+| 53 | Capybara blanc et marron | Capybara | Nourrissage (3 fois) | Lun, Mer, Ven (00h00 - 23h59) | Chou | Approche directe | Méandres Sauvages | 2 |
+| 54 | Capybara gris et blanc | Capybara | Nourrissage (3 fois) | Lun, Jeu, Dim (00h00 - 23h59) | Chou | Approche directe | Méandres Sauvages | 2 |
+| 55 | Capybara rouge et blanc | Capybara | Nourrissage (3 fois) | Samedi (12h00 - 18h00) | Chou | Approche directe | Méandres Sauvages | 2 |
+| 56 | Capybara noir et blanc | Capybara | Nourrissage (3 fois) | Mar, Ven, Dim (00h00 - 23h59) | Chou | Approche directe | Méandres Sauvages | 2 |
+| 57 | Hibou brun | Hibou | Nourrissage (3 fois) | Lun-Dim (00h00 - 23h59) | Orge | Approche directe | La Reliure | 3 |
+| 58 | Hibou clair | Hibou | Nourrissage (3 fois) | Mar, Jeu, Sam (00h00 - 23h59) | Orge | Approche directe | La Reliure | 3 |
+| 59 | Hibou foncé | Hibou | Nourrissage (3 fois) | Lun, Mer, Ven (00h00 - 23h59) | Orge | Approche directe | La Reliure | 3 |
+| 60 | Hibou violet | Hibou | Nourrissage (3 fois) | Mer, Sam, Dim (00h00 - 23h59) | Orge | Approche directe | La Reliure | 3 |
+| 61 | Hibou blanc | Hibou | Nourrissage (3 fois) | Dimanche (00h00 - 06h00) | Orge | Approche directe | La Reliure | 3 |
+| 62 | Dragon vert | Dragon | Nourrissage (4 fois) | Lun-Dim (00h00 - 23h59) | Magma / Glace pure | Attendre qu'il se calme | Le Comté | 3 |
+| 63 | Dragon rouge | Dragon | Nourrissage (4 fois) | Lun, Mer, Ven (00h00 - 23h59) | Magma / Glace pure | Attendre qu'il se calme | Le Comté | 3 |
+| 64 | Dragon violet | Dragon | Nourrissage (4 fois) | Mar, Jeu, Sam (00h00 - 23h59) | Magma / Glace pure | Attendre qu'il se calme | Le Comté | 3 |
+| 65 | Dragon bleu | Dragon | Nourrissage (4 fois) | Mer, Dim (00h00 - 23h59) | Magma / Glace pure | Attendre qu'il se calme | Le Comté | 3 |
+| 66 | Dragon doré | Dragon | Nourrissage (4 fois) | Samedi (12h00 - 18h00) | Magma / Glace pure | Attendre qu'il se calme | Le Comté | 3 |
+| 67 | Pégase rose | Pégase | Nourrissage (4 fois) | Lun-Dim (00h00 - 23h59) | Tout plat végétarien 4 étoiles | Poursuite (3 fois) | Mythopie | 3 |
+| 68 | Pégase bleu | Pégase | Nourrissage (4 fois) | Mar, Jeu, Sam (00h00 - 23h59) | Tout plat végétarien 4 étoiles | Poursuite (3 fois) | Mythopie | 3 |
+| 69 | Pégase jaune | Pégase | Nourrissage (4 fois) | Lun, Mer, Ven (00h00 - 23h59) | Tout plat végétarien 4 étoiles | Poursuite (3 fois) | Mythopie | 3 |
+| 70 | Pégase noir et rose | Pégase | Nourrissage (4 fois) | Dimanche (18h00 - 00h00) | Tout plat végétarien 4 étoiles | Poursuite (3 fois) | Mythopie | 3 |
+| 71 | Pégase pêche | Pégase | Nourrissage (4 fois) | Mer, Ven, Dim (00h00 - 23h59) | Tout plat végétarien 4 étoiles | Poursuite (3 fois) | Mythopie | 3 |
 
 ---
 

@@ -26,9 +26,15 @@ catalogRouter.get("/biomes", (_request, response) => {
 function isAvailableNow(schedule, now = new Date()) {
   if (!schedule) return false;
   const dayNames = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  const dayAbbreviations = ["dim", "lun", "mar", "mer", "jeu", "ven", "sam"];
   const normalized = schedule.toLocaleLowerCase("fr");
-  if (!/Tous les jours/i.test(schedule)
-    && !normalized.includes(dayNames[now.getDay()])) return false;
+  const dayText = normalized.split("(")[0].trim();
+  const today = now.getDay();
+
+  const explicitDays = dayText.includes(dayNames[today])
+    || dayText.includes(dayAbbreviations[today]);
+  const allDays = /tous les jours|lun\s*[-–]\s*dim|lun,\s*mar,\s*mer,\s*jeu,\s*ven,\s*sam,\s*dim/.test(dayText);
+  if (!allDays && !explicitDays) return false;
   if (/24h\s*\/\s*24|24h\/24/i.test(schedule)) return true;
 
   const times = [...schedule.matchAll(/(\d{1,2})h(\d{2})/g)].map((match) =>
