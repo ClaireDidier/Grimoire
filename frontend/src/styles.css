@@ -79,7 +79,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .shortcut-info small { color: var(--muted); font-size: 10px; }
 .shortcut-card .mini-progress { height: 4px; margin-top: 5px; width: 70%; }
 .animal-today-grid { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.today-animal { align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; display: flex; flex-direction: column; min-width: 0; padding: 12px 5px 11px; }
+.today-animal { align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; display: flex; flex-direction: column; min-height: 104px; min-width: 0; padding: 12px 5px 11px; }
 .today-animal-emoji { align-items: center; background: #f2f1e9; border-radius: 50%; display: flex; font-size: 25px; height: 47px; justify-content: center; margin-bottom: 8px; width: 47px; }
 .today-animal strong { font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 .today-animal small { align-items: center; color: var(--green); display: inline-flex; font-size: 9px; gap: 3px; margin-top: 5px; }
